@@ -7,7 +7,7 @@ import {
   putUserByIdHandler,
   patchUserByIdHandler
 } from '../controllers/users.mjs'
-import { validateUserPost, validateUserPut } from '../validators/userValidator.mjs'
+import { validateUserPost, validateUserPut, validateUserIdParam } from '../validators/userValidator.mjs'
 
 export const router = Router()
 
@@ -16,9 +16,9 @@ router.route('/')
   .post(validateUserPost, postUserHandler)
 
 router.route('/:id')
-  .get(getUserByIdHandler)
-  .delete(deleteUserByIdHandler)
-  .put(validateUserPut, putUserByIdHandler)
-  .patch(patchUserByIdHandler)
+  .get(validateUserIdParam, getUserByIdHandler)
+  .delete(validateUserIdParam, deleteUserByIdHandler)
+  .put(validateUserIdParam, validateUserPut, putUserByIdHandler)
+  .patch(validateUserIdParam, patchUserByIdHandler)
 
 export default router
