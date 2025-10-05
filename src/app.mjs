@@ -4,22 +4,22 @@ const PORT = 3000
 
 const app = express()
 
-const firstHandler = (req, res, next) => {
-  console.log('#1 Response from server')
-  next()
+const getRootHandler = (req, res) => {
+  res.end('GET root route')
 }
 
-const secondHandler = (req, res, next) => {
-  console.log('#2 Response from server')
-  next()
+const getUserHandler = (req, res) => {
+  res.end('GET users route')
 }
 
-const thirdHandler = (req, res) => {
-  console.log('#3 Response from server')
-  res.end('#3 Response from server')
+const postUserHandler = (req, res) => {
+  res.end('POST users route')
 }
 
-app.get('/', firstHandler, secondHandler, thirdHandler)
+app.get('/', getRootHandler)
+
+app.get('/users', getUserHandler)
+app.post('/users', postUserHandler)
 
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`)
